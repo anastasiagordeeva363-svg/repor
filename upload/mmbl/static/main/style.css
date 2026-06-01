@@ -1,0 +1,209 @@
+/* Базовые настройки страницы */
+body {
+    background-color: #0f0f12;
+    color: #e1e1e6;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+}
+
+/* Универсальный контейнер для всех форм */
+.div0, form, .container {
+    background: #16161a;
+    border: 1px solid #282830;
+    border-radius: 12px;
+    padding: 35px 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+}
+
+/* Расширяем контейнер специально для большой формы подачи заявки */
+#applicationForm {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+/* Заголовки страниц */
+h2 {
+    color: #ffffff;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+/* Тематические разделительные заголовки внутри формы заявки */
+form h1 {
+    font-size: 18px;
+    color: #00b4d8;
+    border-bottom: 1px solid #282830;
+    padding-bottom: 8px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+form h1:first-of-type {
+    margin-top: 0;
+}
+
+/* Обозначения игроков (Игрок 2, Игрок 3 и т.д.) */
+p {
+    color: #9898a8;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+/* Контейнеры полей ввода — ГАРАНТИРУЮТ, что поля не будут слипаться */
+.form-group {
+    margin-bottom: 15px;
+    width: 100%;
+    display: block; /* Выстраивает поля строго друг под другом */
+}
+
+/* Поля ввода (Инпуты) */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #0a0a0c;
+    border: 2px solid #282830;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box; /* Важно, чтобы padding не расширял инпут наружу */
+}
+
+/* Эффект при клике на инпут */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #00b4d8;
+    box-shadow: 0 0 8px rgba(0, 180, 216, 0.25);
+    outline: none;
+}
+
+/* Полностью отключаем старые теги <br>, чтобы они не ломали структуру */
+br {
+    display: none !important;
+}
+
+/* Кнопки действий (Войти, Регистрация, Отправить) */
+.cnopka, .cnopka2, .btn-submit, button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #00b4d8, #0077b6);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    margin-top: 25px;
+}
+
+.cnopka:hover, .cnopka2:hover, .btn-submit:hover, button[type="submit"]:hover {
+    filter: brightness(1.15);
+}
+
+.cnopka:active, .cnopka2:active, button[type="submit"]:active {
+    transform: scale(0.99);
+}
+
+/* Кнопка удаления */
+.btn-delete {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: rgba(230, 57, 70, 0.07);
+    border: 1px solid #e63946;
+    color: #e63946;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+    margin-top: 15px;
+}
+.btn-delete:hover {
+    background: #e63946;
+    color: #ffffff;
+}
+
+/* Ошибки */
+.error-msg {
+    background: rgba(230, 57, 70, 0.1);
+    color: #e63946;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+/* Список команд на главной */
+.teams-list h2 {
+    text-align: left;
+    font-size: 20px;
+    margin-top: 25px;
+    border-bottom: 1px solid #282830;
+    padding-bottom: 10px;
+}
+.teams-list ol {
+    padding-left: 0;
+    list-style: none;
+    margin: 0;
+}
+.teams-list li {
+    background: #0a0a0c;
+    border: 1px solid #282830;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+}
+
+
+/* Сброс стилей для мини-формы удаления в списке игроков */
+.admin-delete-form {
+    display: inline !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+/* Кнопка внутри админской формы */
+.admin-del-btn {
+    color: #e63946 !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    display: inline !important;
+    padding: 0 !important;
+    margin-left: 10px !important;
+    width: auto !important;
+}
+.admin-del-btn:hover {
+    filter: brightness(1.3) !important;
+}

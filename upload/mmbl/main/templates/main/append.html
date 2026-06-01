@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подача заявки</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <form action="{% url 'append' %}" method="post" id="applicationForm" novalidate>
+        {% csrf_token %}
+        
+        <h1>Название команды</h1>
+        <div class="form-group">
+            <input type="text" id="team_name" name="team_name" placeholder="Название команды">
+        </div>
+
+        <h1>Данные капитана (Игрок 1)</h1>
+        <div class="form-group">
+            <input type="text" id="username_mmbl_1" name="username_mmbl_1" placeholder="Ник в mmbl">
+        </div>
+        <div class="form-group">
+            <input type="text" id="id_mmbl_1" name="id_mmbl_1" placeholder="ID в mmbl">
+        </div>
+        <div class="form-group">
+            <input type="text" id="link" name="link" placeholder="Ссылка на vk.com">
+        </div>
+
+        <h1>Данные участников</h1>
+        
+        <p>Игрок 2</p>
+        <div class="form-group">
+            <input type="text" id="username_mmbl_2" name="username_mmbl_2" placeholder="Ник игрока 2">
+        </div>
+        <div class="form-group">
+            <input type="text" id="id_mmbl_2" name="id_mmbl_2" placeholder="ID игрока 2">
+        </div>
+
+        <p>Игрок 3</p>
+        <div class="form-group">
+            <input type="text" id="username_mmbl_3" name="username_mmbl_3" placeholder="Ник игрока 3">
+        </div>
+        <div class="form-group">
+            <input type="text" id="id_mmbl_3" name="id_mmbl_3" placeholder="ID игрока 3">
+        </div>
+
+        <p>Игрок 4</p>
+        <div class="form-group">
+            <input type="text" id="username_mmbl_4" name="username_mmbl_4" placeholder="Ник игрока 4">
+        </div>
+        <div class="form-group">
+            <input type="text" id="id_mmbl_4" name="id_mmbl_4" placeholder="ID игрока 4">
+        </div>
+
+        <p>Игрок 5</p>
+        <div class="form-group">
+            <input type="text" id="username_mmbl_5" name="username_mmbl_5" placeholder="Ник игрока 5">
+        </div>
+        <div class="form-group">
+            <input type="text" id="id_mmbl_5" name="id_mmbl_5" placeholder="ID игрока 5">
+        </div>
+
+        <button type="submit" id="Cnopka" class="cnopka2">Отправить заявку</button>
+    </form>
+    
+    <script src="{% static 'main/validation.js' %}"></script>
+</body>
+</html>

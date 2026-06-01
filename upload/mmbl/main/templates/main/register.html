@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <div class="div0">
+        <h2>Регистрация</h2>
+
+        {% if error %}
+            <div class="error-msg">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="post" id="register-form">
+            {% csrf_token %}
+            <div>
+                <input type="text" id="login" name="username" placeholder="Логин">
+            </div>
+            <div>
+                <input type="password" id="password" name="password1" placeholder="Пароль">
+            </div>
+            <div>
+                <input type="password" id="password_check" name="password2" placeholder="Повторите пароль">
+            </div>
+            <div>
+                <button type="submit" class="cnopka" id="cnopka">Регистрация</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="{% static 'main/register.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <div class="div0">
+        <h2>Авторизация</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <input type="text" id="username" name="username" placeholder="Введите логин">
+            </div>
+            <div>
+                <input type="password" id="password" name="password" placeholder="Введите пароль">
+            </div>
+            <button type="submit" class="cnopka">Войти</button>
+        </form>
+    </div>
+</body>
+</html>
